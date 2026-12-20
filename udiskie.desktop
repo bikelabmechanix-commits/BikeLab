@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Automount USB drives
+Exec=udiskie --automount --notify --tray

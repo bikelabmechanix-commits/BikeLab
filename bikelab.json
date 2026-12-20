@@ -1,0 +1,9 @@
+{
+  "SafeBrowsingProtectionLevel": 2,
+  "PasswordManagerEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "PromptForDownloadLocation": false,
+  "DownloadRestrictions": 1,
+  "BlockExternalExtensions": true,
+  "MetricsReportingEnabled": false
+}

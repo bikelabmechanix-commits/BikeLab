@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Meta Business Suite
+Comment=Meta Business Suite in its own Chrome window
+Exec=google-chrome-stable --app=https://business.facebook.com
+Icon=google-chrome
+Categories=Network;Office;

@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=BikeLab USB storage watcher
+Exec=/usr/local/bin/bikelab-usb-watch

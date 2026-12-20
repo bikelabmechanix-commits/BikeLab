@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Studio
+Comment=YouTube Studio in its own Chrome window
+Exec=google-chrome-stable --app=https://studio.youtube.com
+Icon=google-chrome
+Categories=Network;Office;

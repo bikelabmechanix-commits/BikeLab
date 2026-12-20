@@ -1,0 +1,9 @@
+[Unit]
+Description=BikeLab: require a password for sudo
+After=live-config.service
+Before=display-manager.service
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'rm -f /etc/sudoers.d/live*; echo "bike ALL=(ALL:ALL) ALL" > /etc/sudoers.d/bikelab; chmod 440 /etc/sudoers.d/bikelab'
+[Install]
+WantedBy=multi-user.target

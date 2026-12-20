@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ChatGPT
+Comment=ChatGPT in its own Chrome window
+Exec=google-chrome-stable --app=https://chatgpt.com
+Icon=google-chrome
+Categories=Network;Office;

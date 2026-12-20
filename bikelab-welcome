@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+MARK=/var/lib/bikelab/pw-set
+echo "=== BikeLab ==="
+if ! mountpoint -q /run/live/persistence 2>/dev/null && ! grep -q persistence /proc/mounts; then
+  echo
+  echo "!! WARNING: persistence is NOT active. Nothing you save will survive shutdown."
+  echo "!! Reboot and choose the 'Live' entry, then unlock the encrypted persistence prompt."
+  echo
+fi
+if [ ! -f "$MARK" ]; then
+  echo "First run: the default password is public. Set your own now."
+  until passwd; do echo "Try again."; done
+  sudo mkdir -p /var/lib/bikelab && sudo touch "$MARK"
+fi
+echo
+echo "Reminders:"
+echo " - Turn on 2-step verification / passkeys for Google, Meta and every AI account."
+echo " - Always shut down from the menu before pulling the pendrive."
+echo " - Run 'sudo bikelab-audit' once a week."
+echo " - Saves go to: ~/BikeLab-Storage  (extra USB drive if plugged in, else the pendrive)"
+read -rp "Press Enter to close." _

@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=BikeLab Welcome
+Exec=xfce4-terminal --title="BikeLab Welcome" -e /usr/local/bin/bikelab-welcome

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Points ~/BikeLab-Storage at the newest writable extra USB drive,
+# or at ~/BikeLab-Local when no extra drive is plugged in.
+set -u
+LINK="$HOME/BikeLab-Storage"
+LOCAL="$HOME/BikeLab-Local"
+SUBS=(Videos Music Pictures Documents Downloads Projects)
+mkdir -p "$LOCAL"; for s in "${SUBS[@]}"; do mkdir -p "$LOCAL/$s"; done
+
+boot_src=$(findmnt -no SOURCE /run/live/medium 2>/dev/null || true)
+boot_disk=""
+[ -n "$boot_src" ] && boot_disk=$(lsblk -no PKNAME "$boot_src" 2>/dev/null | head -1)
+
+pick() {
+  local m src disk
+  while read -r _ m; do
+    mountpoint -q "$m" || continue
+    [ -w "$m" ] || continue
+    src=$(findmnt -no SOURCE "$m" 2>/dev/null) || continue
+    disk=$(lsblk -no PKNAME "$src" 2>/dev/null | head -1)
+    [ -n "$boot_disk" ] && [ "$disk" = "$boot_disk" ] && continue
+    echo "$m"; return
+  done < <(find "/media/$USER" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' 2>/dev/null | sort -nr)
+}
+
+current=""
+while true; do
+  target=$(pick || true)
+  if [ -z "$target" ]; then target="$LOCAL"; else
+    for s in "${SUBS[@]}"; do mkdir -p "$target/BikeLab/$s" 2>/dev/null; done
+    target="$target/BikeLab"
+  fi
+  if [ "$target" != "$current" ]; then
+    ln -sfn "$target" "$LINK"
+    current="$target"
+    notify-send "BikeLab storage" "Saving to: $target" 2>/dev/null || true
+  fi
+  sleep 3
+done

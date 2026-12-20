@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+for s in ufw apparmor unattended-upgrades clamav-freshclam bikelab-sudo.service; do
+  systemctl enable "$s" 2>/dev/null || true
+done
+passwd -l root || true
+chmod 700 /root
+chmod +x /usr/local/bin/bikelab-*
+update-desktop-database 2>/dev/null || true

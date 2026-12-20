@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Claude in its own Chrome window
+Exec=google-chrome-stable --app=https://claude.ai
+Icon=google-chrome
+Categories=Network;Office;
