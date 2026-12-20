@@ -13,7 +13,7 @@ jobs:
           df -h /
       - name: Build ISO inside Debian 12
         run: |
-          docker run --rm --privileged -v "$PWD":/work -w /work debian:bookworm bash -c "apt-get update && apt-get install -y sudo && ./build.sh"
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:bookworm bash -c "chmod +x build.sh; chmod -R +x config/hooks config/includes.chroot/usr/local/bin; apt-get update && apt-get install -y sudo && ./build.sh"
       - name: Show result
         run: ls -lh BikeLab.iso && cat BikeLab.iso.sha256
       - uses: actions/upload-artifact@v4
